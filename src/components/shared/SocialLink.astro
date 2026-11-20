@@ -1,0 +1,42 @@
+---
+import {
+  faGithub, faInstagram, faItchIo, faLinkedin, faTwitter, faWhatsapp, faYoutube,
+} from '@fortawesome/free-brands-svg-icons';
+import { profile } from '../../data/profile';
+
+const platforms = {
+  github: { name: 'GitHub', icon: faGithub },
+  linkedin: { name: 'LinkedIn', icon: faLinkedin },
+  itch: { name: 'itch.io', icon: faItchIo },
+  twitter: { name: 'Twitter', icon: faTwitter },
+  instagram: { name: 'Instagram', icon: faInstagram },
+  youtube: { name: 'YouTube', icon: faYoutube },
+  whatsapp: { name: 'WhatsApp', icon: faWhatsapp },
+};
+
+interface Props {
+  platform: keyof typeof platforms;
+  label?: string;
+}
+
+const { platform, label } = Astro.props;
+const { name, icon } = platforms[platform];
+const [width, height, , , svgPathData] = icon.icon;
+const paths = Array.isArray(svgPathData) ? svgPathData : [svgPathData];
+const href = profile.socials[platform];
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="inline-flex items-center gap-4 rounded-sm text-purple-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300"
+>
+  <span class:list={['inline-grid shrink-0 place-items-center', label && 'size-12 rounded-full bg-purple-700 text-white']}>
+    <svg aria-hidden="true" viewBox={`0 0 ${width} ${height}`} class="size-[1em] fill-current">
+      {paths.map((path) => <path d={path} />)}
+    </svg>
+  </span>
+  {label && <span class="text-base font-medium">{label}</span>}
+  {!label && <span class="sr-only">{name}</span>}
+</a>

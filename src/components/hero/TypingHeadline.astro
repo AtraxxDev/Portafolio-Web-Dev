@@ -1,0 +1,48 @@
+---
+const phrases = ['Game Programmer', 'Web Developer', 'Unity Developer', 'Software Developer', 'C# Developer'];
+const longestPhrase = phrases.reduce((longest, phrase) => phrase.length > longest.length ? phrase : longest);
+---
+
+<p lang="en" class="mt-2 grid min-w-0 font-display text-2xl leading-tight font-bold text-purple-200 sm:text-4xl" data-typing-headline={JSON.stringify(phrases)}>
+  <span class="sr-only">{phrases[0]}</span>
+  <span aria-hidden="true" class="invisible col-start-1 row-start-1">{longestPhrase}</span>
+  <span aria-hidden="true" class="col-start-1 row-start-1">
+    <span data-typing-text>{phrases[0]}</span><span class="ml-0.5 inline-block h-[0.85em] w-1 bg-purple-400 align-baseline motion-safe:animate-typing-caret motion-reduce:hidden"></span>
+  </span>
+</p>
+
+<script>
+  const headline = document.querySelector<HTMLElement>('[data-typing-headline]');
+  const text = headline?.querySelector<HTMLElement>('[data-typing-text]');
+
+  if (headline?.dataset.typingHeadline && text) {
+    const output = text;
+    const phrases: [string, ...string[]] = JSON.parse(headline.dataset.typingHeadline);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer: number | undefined;
+
+    function type(index: number, length: number, deleting: boolean) {
+      const phrase = phrases[index];
+      output.textContent = phrase.slice(0, length);
+
+      if (deleting) {
+        timer = length > 0
+          ? window.setTimeout(type, 50, index, length - 1, true)
+          : window.setTimeout(type, 300, (index + 1) % phrases.length, 0, false);
+      } else {
+        timer = length < phrase.length
+          ? window.setTimeout(type, 100, index, length + 1, false)
+          : window.setTimeout(type, 2000, index, length - 1, true);
+      }
+    }
+
+    function reset() {
+      window.clearTimeout(timer);
+      output.textContent = phrases[0];
+      if (!reducedMotion.matches) type(0, phrases[0].length, false);
+    }
+
+    reducedMotion.addEventListener('change', reset);
+    reset();
+  }
+</script>

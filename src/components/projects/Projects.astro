@@ -1,0 +1,13 @@
+---
+import { projects } from '../../data/projects';
+import ProjectCard from './ProjectCard.astro';
+import ProjectFilters from './ProjectFilters.astro';
+---
+
+<section id="projects" aria-labelledby="projects-title" class="mx-auto max-w-7xl space-y-8 px-6 py-16">
+  <h2 id="projects-title" class="inline-block rounded-3xl bg-purple-600/30 px-4 py-2 font-display text-xl font-light tracking-wider text-purple-200 uppercase">Mis proyectos recientes</h2>
+  <ProjectFilters />
+  <div id="project-cards" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </div>
+</section>

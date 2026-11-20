@@ -1,0 +1,46 @@
+---
+import NavigationLinks from './NavigationLinks.astro';
+---
+
+<header class="fixed inset-x-0 top-0 z-50 bg-purple-950/55 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 md:py-4">
+    <a
+      href="#home"
+      class="rounded-sm font-display text-4xl font-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300"
+    >Portafolio</a>
+
+    <nav class="hidden md:block" aria-label="Principal">
+      <NavigationLinks variant="desktop" />
+    </nav>
+
+    <details class="group md:hidden" data-mobile-navigation>
+      <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-md text-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300 [&::-webkit-details-marker]:hidden">
+        <span class="sr-only">Menú</span>
+        <span aria-hidden="true" class="group-open:hidden">☰</span>
+        <span aria-hidden="true" class="hidden group-open:block">×</span>
+      </summary>
+      <nav class="absolute inset-x-0 top-full bg-purple-950/95 px-6 py-3 shadow-lg" aria-label="Móvil">
+        <NavigationLinks variant="mobile" />
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const disclosure = document.querySelector<HTMLDetailsElement>('[data-mobile-navigation]');
+
+  if (disclosure) {
+    disclosure.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        disclosure.open = false;
+      });
+    });
+
+    disclosure.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && disclosure.open) {
+        disclosure.open = false;
+        disclosure.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>

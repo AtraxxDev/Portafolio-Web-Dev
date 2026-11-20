@@ -1,0 +1,33 @@
+---
+import SocialLink from '../shared/SocialLink.astro';
+import ContactForm from './ContactForm.astro';
+---
+
+<section id="contact" aria-labelledby="contact-title" class="mx-auto max-w-7xl px-6 py-20">
+  <div class="grid items-start gap-12 md:grid-cols-2">
+    <div class="space-y-6">
+      <h2 id="contact-title" class="font-display text-5xl font-bold sm:text-7xl">Contáctame</h2>
+      <p class="text-lg text-gray-300">Estoy siempre abierto a nuevas oportunidades, colaboraciones o simplemente charlas sobre desarrollo. Si tienes un proyecto en mente o te interesa trabajar conmigo, no dudes en escribirme.</p>
+
+      <div class="grid justify-items-start gap-4 text-2xl">
+        <SocialLink platform="github" label="Colabora conmigo por GitHub" />
+        <SocialLink platform="itch" label="Visita mis proyectos" />
+      </div>
+
+      <div class="space-y-2">
+        <p class="font-display text-lg font-light text-gray-300">Sígueme</p>
+        <div class="flex flex-wrap items-center gap-4 text-xl">
+          <SocialLink platform="twitter" />
+          <SocialLink platform="linkedin" />
+          <SocialLink platform="instagram" />
+          <SocialLink platform="youtube" />
+          <SocialLink platform="whatsapp" />
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-center">
+      <ContactForm />
+    </div>
+  </div>
+</section>

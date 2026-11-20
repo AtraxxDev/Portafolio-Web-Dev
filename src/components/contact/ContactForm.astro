@@ -1,0 +1,24 @@
+---
+import { profile } from '../../data/profile';
+import ContactField from './ContactField.astro';
+---
+
+<form class="w-full max-w-lg space-y-6 rounded-2xl bg-purple-950 p-6 shadow-md" aria-describedby="contact-availability">
+  <p id="contact-availability" class="text-sm text-purple-100">
+    El formulario de contacto no está disponible.
+    <a href={`mailto:${profile.email}`} class="rounded-sm font-semibold underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300">Escríbeme por correo</a>.
+  </p>
+
+  <fieldset disabled class="min-w-0 space-y-6 opacity-80">
+    <legend class="sr-only">Formulario de contacto</legend>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <ContactField name="name" label="Nombre" placeholder="Nombre" autocomplete="name" />
+      <ContactField name="email" label="Correo" placeholder="Correo electrónico" type="email" autocomplete="email" />
+      <ContactField name="phone" label="Teléfono" placeholder="Número de teléfono" type="tel" autocomplete="tel" />
+      <ContactField name="subject" label="Asunto" placeholder="Asunto" />
+    </div>
+
+    <ContactField name="message" label="Mensaje" placeholder="Escribe tu mensaje..." type="textarea" />
+    <button type="submit" disabled class="cursor-not-allowed rounded-md border border-purple-400/50 px-6 py-2 font-display text-lg font-light text-purple-100">Enviar mensaje</button>
+  </fieldset>
+</form>

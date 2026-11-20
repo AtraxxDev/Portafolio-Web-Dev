@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import heroPhoto from '../../assets/images/Hero-Photo.png';
+import { profile } from '../../data/profile';
+import SocialLink from '../shared/SocialLink.astro';
+import TypingHeadline from './TypingHeadline.astro';
+---
+
+<section id="home" aria-labelledby="home-title" class="flex min-h-svh items-center px-6 pt-28 pb-12 md:pt-32">
+  <div class="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 md:grid-cols-2">
+    <div class="min-w-0 space-y-6">
+      <p class="inline-block rounded-3xl bg-purple-600/30 px-4 py-2 font-display text-xl font-light tracking-wider text-purple-200 uppercase">
+        {profile.name}
+      </p>
+
+      <div>
+        <h1 id="home-title" class="font-display text-5xl leading-tight font-bold sm:text-6xl lg:text-8xl xl:text-[7rem]">
+          ¡HOLA! SOY ELLIOT
+        </h1>
+        <TypingHeadline />
+      </div>
+
+      <p class="text-xl">
+        Disfruto transformar ideas en experiencias memorables. Ya sea construyendo mundos interactivos en videojuegos
+        o desarrollando interfaces web funcionales, mi pasión es programar, crear y mejorar la forma en que las
+        personas interactúan con la tecnología.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a
+          href="#contact"
+          class="rounded-2xl bg-purple-700 px-6 py-3 text-center font-display text-xl font-light transition-colors hover:bg-purple-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300"
+        >Contáctame <span aria-hidden="true">→</span></a>
+
+        <div class="flex items-center gap-4 text-3xl">
+          <SocialLink platform="github" />
+          <SocialLink platform="linkedin" />
+          <SocialLink platform="itch" />
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-center">
+      <Image
+        src={heroPhoto}
+        alt={`Foto de ${profile.name}`}
+        widths={[320, heroPhoto.width]}
+        sizes="(min-width: 48rem) 50vw, (min-width: 28rem) 25rem, calc(100vw - 3rem)"
+        priority
+        class="aspect-square w-full max-w-100 mask-b-from-95% mask-b-to-100% object-cover md:max-w-160"
+      />
+    </div>
+  </div>
+</section>

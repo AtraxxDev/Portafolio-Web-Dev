@@ -1,0 +1,22 @@
+---
+interface Props {
+  name: string;
+  label: string;
+  placeholder: string;
+  type?: 'text' | 'email' | 'tel' | 'textarea';
+  autocomplete?: 'name' | 'email' | 'tel';
+}
+
+const { name, label, placeholder, type = 'text', autocomplete } = Astro.props;
+const id = `contact-${name}`;
+const fieldClass = 'w-full rounded-md bg-purple-900 px-4 py-2 text-white placeholder-purple-200/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300';
+---
+
+<div>
+  <label for={id} class="mb-1 block text-sm font-medium">{label}</label>
+  {type === 'textarea' ? (
+    <textarea id={id} name={name} rows="5" placeholder={placeholder} class:list={[fieldClass, 'resize-y']}></textarea>
+  ) : (
+    <input id={id} name={name} type={type} placeholder={placeholder} autocomplete={autocomplete} class={fieldClass} />
+  )}
+</div>
