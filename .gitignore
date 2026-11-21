@@ -1,4 +1,12 @@
 node_modules/
+/.next/
+/out/
+/next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+
+# Salidas locales de la versión anterior
 .astro/
 /dist-astro/
 /dist/
