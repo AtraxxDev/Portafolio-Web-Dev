@@ -1,13 +1,29 @@
 import type { StaticImageData } from 'next/image';
 import aboutPhoto from '@/assets/images/About-Photo.jpg';
 import heroPhoto from '@/assets/images/Hero-Photo.png';
+import { withSiteBasePath } from '@/lib/site-path';
 import { contactEmail } from './links';
 
 interface Profile {
   name: string;
   alias: string;
+  specialty: string;
+  disciplines: {
+    id:
+      | 'systems'
+      | 'mechanics'
+      | 'design'
+      | 'modeling'
+      | 'art'
+      | 'interface'
+      | 'software'
+      | 'web'
+      | 'tools';
+    label: string;
+  }[];
+  summary: string;
+  about: string[];
   age: number;
-  country: string;
   email: string;
   cvUrl: string;
   locale: string;
@@ -23,13 +39,30 @@ interface Profile {
 export const profile: Profile = {
   name: 'Elliot Reyes',
   alias: 'AtraxxDev',
+  specialty: 'Generalist Gameplay Programmer',
+  disciplines: [
+    { id: 'systems', label: 'Gameplay Systems' },
+    { id: 'mechanics', label: 'Gameplay Mechanics' },
+    { id: 'design', label: 'Game Design' },
+    { id: 'modeling', label: '3D Modeling' },
+    { id: 'art', label: 'Technical Art' },
+    { id: 'interface', label: 'UX/UI Design' },
+    { id: 'software', label: 'Software Development' },
+    { id: 'web', label: 'Web Development' },
+    { id: 'tools', label: 'Tool Programmer' },
+  ],
+  summary:
+    'Desarrollador multidisciplinario especializado en programación de videojuegos, creación de mecánicas y sistemas de gameplay. Combino programación, diseño de videojuegos, modelado 3D y UX/UI para construir experiencias interactivas, trabajando principalmente con Unity y C#, además del desarrollo de software y soluciones web.',
+  about: [
+    'Soy Elliot Reyes, conocido como AtraxxDev. Soy programador generalista de videojuegos y fundador de Alphyfy Studios, donde desarrollo sitios y aplicaciones.',
+    'Me gusta tomar la iniciativa y convertir una idea en algo que se pueda probar. Con Alphyfy Games desarrollo videojuegos independientes y ajusto sus mecánicas e interfaces a partir de lo que observo al jugar.',
+  ],
   age: 22,
-  country: 'México',
   email: contactEmail,
-  cvUrl: '/PDF/CV-ELLIOT-REYES.pdf',
+  cvUrl: withSiteBasePath('/PDF/CV-ELLIOT-REYES.pdf'),
   locale: 'es',
   seo: {
-    title: 'Elliot Reyes - Portafolio',
+    title: 'AtraxxDev · Programador de videojuegos',
     description:
       'Portafolio de Elliot Reyes, desarrollador web, .NET y videojuegos con Unity.',
   },
@@ -40,11 +73,12 @@ export const profile: Profile = {
     'Game Programmer',
     'Web Developer',
     'Unity Developer',
+    'Unity Tool Programmer',
     'Software Developer',
     'C# Developer',
   ],
   contactIntro:
-    'Estoy siempre abierto a nuevas oportunidades, colaboraciones o simplemente charlas sobre desarrollo. Si tienes un proyecto en mente o te interesa trabajar conmigo, no dudes en escribirme.',
+    'Si buscas a alguien para colaborar en un videojuego, un prototipo o una aplicación web, cuéntame qué estás construyendo y en qué te gustaría que trabajáramos juntos.',
   copyrightYear: 2025,
   photos: {
     hero: heroPhoto,

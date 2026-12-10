@@ -1,75 +1,76 @@
-import type { StaticImageData } from 'next/image';
-import recipeImage from '@/assets/images/Project-GameDev-1.png';
-import portfolioImage from '@/assets/images/Project-Web-1.png';
-import commerceImage from '@/assets/images/Project-Web-2.png';
-import institutionImage from '@/assets/images/Project-Web-3.png';
+import { realProjects } from './real';
+import { agencyProjects, draftSites } from './agency';
+import { professionalProjects } from './professional';
+import { zigZen } from './zigzen';
+import type { Project } from './model';
 
-export const projectCategories = {
-  web: 'Páginas web',
-  game: 'Desarrollo de juegos',
-};
+const catalog: Project[] = [
+  ...realProjects,
+  ...professionalProjects,
+  zigZen,
+  ...agencyProjects,
+  ...draftSites,
+];
+const webOrder = [
+  'alphyfy-studios-website',
+  'leva-entertainment-website',
+  'pagina-institucional',
+  'las-marys-website',
+  'portafolio-web',
+];
+const projectOrder = new Map(webOrder.map((slug, index) => [slug, index]));
+export const projects = catalog
+  .filter(
+    (project) =>
+      !project.confidential &&
+      (project.contentStatus === 'verified' ||
+        process.env.NODE_ENV === 'development'),
+  )
+  .sort(
+    (a, b) =>
+      (a.featuredOrder ?? Number.MAX_SAFE_INTEGER) -
+        (b.featuredOrder ?? Number.MAX_SAFE_INTEGER) ||
+      (projectOrder.get(a.slug) ?? webOrder.length) -
+        (projectOrder.get(b.slug) ?? webOrder.length),
+  );
 
-export interface Project {
-  slug: string;
-  title: string;
-  type: string;
-  category: keyof typeof projectCategories;
-  description: string;
-  technologies: string[];
-  image: StaticImageData;
-  imageAlt: string;
-  url: string;
-  linkUnavailable?: boolean;
+export function getRelatedProjects(
+  project: Project,
+  excludedSlugs: (string | undefined)[],
+) {
+  const excluded = new Set([project.slug, ...excludedSlugs]);
+  const technologies = new Set(
+    project.technologies.map((name) => name.toLowerCase()),
+  );
+  return projects
+    .filter((candidate) => !excluded.has(candidate.slug))
+    .map((candidate) => ({
+      candidate,
+      sameCategory: Number(candidate.category === project.category),
+      sharedTechnologies: candidate.technologies.filter((name) =>
+        technologies.has(name.toLowerCase()),
+      ).length,
+    }))
+    .filter(
+      ({ sameCategory, sharedTechnologies }) =>
+        sameCategory > 0 || sharedTechnologies > 0,
+    )
+    .sort(
+      (a, b) =>
+        b.sameCategory - a.sameCategory ||
+        b.sharedTechnologies - a.sharedTechnologies,
+    )
+    .slice(0, 3)
+    .map(({ candidate }) => candidate);
 }
 
-export const projects: Project[] = [
-  {
-    slug: 'portafolio-web',
-    title: 'Portafolio Web',
-    type: 'Frontend',
-    category: 'web',
-    description:
-      'Un portafolio personal que muestra mi trabajo, experiencia y habilidades, construido con principios de diseño responsivo.',
-    technologies: ['HTML', 'Tailwind', 'JavaScript'],
-    image: portfolioImage,
-    imageAlt: 'Captura de Portafolio Web',
-    url: 'https://atraxxdev.github.io/Portafolio-Web/',
-  },
-  {
-    slug: 'e-commerce',
-    title: 'E-commerce',
-    type: 'Frontend & Backend',
-    category: 'web',
-    description:
-      'E-commerce responsivo creado como práctica escolar, con énfasis en la pasarela de pagos y el sistema de carrito.',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'Bootstrap 5'],
-    image: commerceImage,
-    imageAlt: 'Captura de E-commerce',
-    url: 'https://atraxxdev.github.io/E-Commerce/',
-    linkUnavailable: true,
-  },
-  {
-    slug: 'recipe-rumble',
-    title: 'Recipe Rumble',
-    type: 'Unity | Game Dev',
-    category: 'game',
-    description:
-      'Videojuego de tipo party game para PC, con soporte multijugador local de hasta 4 jugadores. Compatible con teclado y mandos, diseñado para sesiones rápidas y divertidas en grupo.',
-    technologies: ['Unity', 'C#', 'New Input System'],
-    image: recipeImage,
-    imageAlt: 'Captura de Recipe Rumble',
-    url: 'https://atraxxdev.itch.io/recipe-rumble',
-  },
-  {
-    slug: 'pagina-institucional',
-    title: 'Página Institucional',
-    type: 'Frontend & Backend',
-    category: 'web',
-    description:
-      'Sitio web desarrollado para una institución educativa, donde se presentan sus servicios, carreras y métodos de contacto. Incluye un formulario conectado a Google Sheets para recibir consultas en tiempo real.',
-    technologies: ['11ty', 'JavaScript', 'HTML', 'CSS', 'Bootstrap 5'],
-    image: institutionImage,
-    imageAlt: 'Captura de Página Institucional',
-    url: 'https://tecsum.edu.mx/',
-  },
-];
+const slugs = new Set<string>();
+for (const project of catalog) {
+  if (
+    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug) ||
+    slugs.has(project.slug)
+  ) {
+    throw new Error(`Slug de proyecto inválido o duplicado: ${project.slug}`);
+  }
+  slugs.add(project.slug);
+}

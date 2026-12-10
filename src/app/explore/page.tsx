@@ -12,7 +12,7 @@ export default function ExplorePage() {
   return (
     <main
       aria-labelledby="exploration-title"
-      className="isolate bg-neutral-100"
+      className="isolate bg-neutral-100 text-neutral-950 [color-scheme:light]"
       style={{ position: 'fixed', inset: 0, overflow: 'hidden' }}
     >
       <h1 id="exploration-title" className="sr-only">
