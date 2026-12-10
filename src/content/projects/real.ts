@@ -1,5 +1,4 @@
 import recipeImage from '@/assets/images/Project-GameDev-1.png';
-import portfolioImage from '@/assets/images/Project-Web-1.png';
 import institutionImage from '@/assets/images/Project-Web-3.png';
 import recipeKitchen from '@/assets/images/recipe-rumble/vista-cocina.webp';
 import recipeIngredients from '@/assets/images/recipe-rumble/mesa-ingredientes.webp';
@@ -117,68 +116,67 @@ export const realProjects: Project[] = [
   {
     slug: 'portafolio-web',
     status: 'published',
-    release: 'production',
+    release: 'maintained',
     title: 'Portafolio Web',
     category: 'web',
     projectType: 'website',
     contentStatus: 'verified',
     organization: 'personal',
-    role: 'Desarrollo frontend',
+    role: 'Diseño y desarrollo frontend',
     genre: 'Portafolio personal',
     summary:
-      'Sitio personal para presentar proyectos, habilidades y experiencia en una interfaz adaptable.',
+      'Portafolio de AtraxxDev con un carrusel de gameplay, un catálogo de proyectos y casos de estudio técnicos.',
     description:
-      'La primera edición de mi portafolio reúne perfil, CV, habilidades, proyectos y vías de contacto en una sola página. Cada proyecto tiene una ficha breve con captura, herramientas y enlace cuando hay una versión publicada.',
+      'Este es el sitio donde presento mi trabajo en videojuegos, software y desarrollo web. La portada muestra gameplay de Recipe Rumble y ZigZen. Desde el catálogo se puede buscar por nombre o filtrar por categoría. Cada caso reúne mi contribución, las decisiones técnicas y el material visual disponible.',
     objectives: [
-      'Permitir recorrer el perfil y consultar el trabajo desde distintos tamaños de pantalla.',
-      'Facilitar que un visitante encuentre proyectos de videojuegos o desarrollo web desde el mismo catálogo.',
+      'Mostrar el gameplay desde que se abre el sitio y dar acceso al caso de estudio de cada juego destacado.',
+      'Facilitar la consulta de proyectos, trayectoria, CV y formas de contacto tanto en móvil como en escritorio.',
     ],
     contributions: [
-      'Construí la navegación adaptable y organicé el perfil, el CV y las vías de contacto.',
-      'Implementé filtros por categoría en el catálogo y pestañas para alternar entre tecnologías y herramientas.',
-      'Añadí una presentación animada en la portada y publiqué el sitio en GitHub Pages.',
+      'Diseñé la interfaz adaptable y construí el carrusel de gameplay con videos silenciosos, transiciones y selección manual.',
+      'Implementé la búsqueda, los filtros y la paginación del catálogo. Organicé los casos de estudio con una ficha reutilizable, galerías ampliables y navegación entre proyectos.',
+      'Integré el perfil, la trayectoria, la descarga del CV y el formulario que prepara el mensaje para correo o WhatsApp. Configuré la publicación desde main con GitHub Actions.',
     ],
     technicalChallenge:
-      'El contenido tenía que quedar accesible desde una sola página en escritorio y móvil, con interacciones como el menú, los filtros y las pestañas funcionando sobre una publicación estática.',
+      'GitHub Pages sirve archivos estáticos bajo la ruta del repositorio. Las fichas tenían que abrirse desde una URL directa y sus recursos, como el CV y los videos, debían cargar bajo el mismo prefijo.',
     results:
-      'La edición original sigue disponible en GitHub Pages. Desde allí se puede descargar el CV, filtrar el catálogo y consultar el perfil y las vías de contacto.',
+      'Esta versión está publicada en GitHub Pages y se actualiza desde main. Se puede explorar el catálogo, abrir cada caso por su URL, descargar el CV y consultar el perfil y los canales de contacto desde móvil y escritorio.',
     platform: 'Web',
-    framework: 'Tailwind CSS',
-    technologies: ['HTML', 'Tailwind', 'JavaScript'],
-    cover: {
-      kind: 'image',
-      src: portfolioImage,
-      alt: 'Portada original del portafolio de Elliot con retrato sobre fondo morado.',
-      caption: 'Portada de la edición anterior.',
-    },
+    framework: 'Next.js App Router',
+    technologies: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'GitHub Actions',
+    ],
+    cover: websiteScreenshots.portfolio[0],
     modules: [
       {
-        title: 'Navegación y jerarquía visual',
+        title: 'Carrusel de gameplay',
         description:
-          'Las utilidades de Tailwind adaptan la distribución al espacio disponible. El menú móvil y los enlaces de sección permiten llegar directamente al bloque que interesa.',
-        technologies: ['HTML', 'Tailwind', 'JavaScript'],
+          'El carrusel alterna los juegos cada diez segundos. Solo el video activo se reproduce y cada juego tiene un fotograma de respaldo para la carga y para visitantes que prefieren reducir el movimiento.',
+        technologies: ['React', 'TypeScript'],
       },
       {
-        title: 'Filtros y vistas de habilidades',
+        title: 'Catálogo y fichas reutilizables',
         description:
-          'El catálogo cambia las tarjetas visibles según la categoría seleccionada. Las áreas de tecnologías y herramientas se alternan en el cliente con un módulo independiente.',
-        technologies: ['JavaScript'],
+          'El catálogo en TypeScript alimenta las tarjetas, la búsqueda y las rutas de los casos. Cada ficha usa los mismos componentes para presentar datos, aportes y capturas, con espacio para un video cuando el proyecto dispone de uno.',
+        technologies: ['Next.js', 'TypeScript'],
       },
-    ],
-    media: [
       {
-        kind: 'video',
-        src: '/media/projects/portafolio-web.mp4',
-        caption:
-          'Recorrido de la edición original · portada, habilidades y proyectos',
+        title: 'Exportación y despliegue estático',
+        description:
+          'Next.js genera una página HTML por cada caso de estudio. La compilación aplica el prefijo de Pages a las rutas públicas y GitHub Actions publica la exportación al recibir cambios en main.',
+        technologies: ['Next.js', 'GitHub Actions', 'GitHub Pages'],
       },
-      ...websiteScreenshots.portfolio,
     ],
+    media: websiteScreenshots.portfolio,
     links: [
       {
         kind: 'website',
-        label: 'Abrir portafolio original',
-        href: 'https://atraxxdev.github.io/Portafolio-Web/',
+        label: 'Ver portafolio actual',
+        href: 'https://atraxxdev.github.io/Portafolio-Web-Dev/',
       },
     ],
   },

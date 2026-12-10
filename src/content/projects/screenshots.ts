@@ -62,9 +62,11 @@ import credentialsEscanerDemo from '@/assets/images/tecsum-control-acceso/escane
 import portfolioPortada from '@/assets/images/portafolio-web/portada.webp';
 import portfolioPerfil from '@/assets/images/portafolio-web/perfil.webp';
 import portfolioHabilidades from '@/assets/images/portafolio-web/habilidades.webp';
-import portfolioHerramientas from '@/assets/images/portafolio-web/herramientas.webp';
 import portfolioProyectos from '@/assets/images/portafolio-web/proyectos.webp';
 import portfolioContacto from '@/assets/images/portafolio-web/contacto.webp';
+import portfolioCaso from '@/assets/images/portafolio-web/caso.webp';
+import portfolioTrayectoria from '@/assets/images/portafolio-web/trayectoria.webp';
+import portfolioMovil from '@/assets/images/portafolio-web/movil.webp';
 
 export function screenshot(src: StaticImageData, label: string): ProjectCover {
   return { kind: 'image', src, alt: label, caption: label };
@@ -180,26 +182,22 @@ export const websiteScreenshots = {
     ),
   ],
   portfolio: [
-    screenshot(portfolioPortada, 'Portada original de AtraxxDev'),
     screenshot(
-      portfolioPerfil,
-      'Perfil y presentación profesional de la primera edición',
-    ),
-    screenshot(
-      portfolioHabilidades,
-      'Tecnologías de la edición original del portafolio',
-    ),
-    screenshot(
-      portfolioHerramientas,
-      'Herramientas de la edición original del portafolio',
+      portfolioPortada,
+      'Portada de AtraxxDev con Recipe Rumble destacado',
     ),
     screenshot(
       portfolioProyectos,
-      'Catálogo de proyectos y filtros de la primera edición',
+      'Catálogo con el filtro de videojuegos activo',
     ),
+    screenshot(portfolioCaso, 'Caso de estudio de Recipe Rumble'),
+    screenshot(portfolioPerfil, 'Perfil profesional y acceso al CV'),
+    screenshot(portfolioHabilidades, 'Especialidades profesionales'),
     screenshot(
-      portfolioContacto,
-      'Formulario de contacto del portafolio original',
+      portfolioTrayectoria,
+      'Cronología de la trayectoria profesional',
     ),
+    screenshot(portfolioContacto, 'Formulario de contacto y redes'),
+    screenshot(portfolioMovil, 'Portada de AtraxxDev en móvil'),
   ],
 };
