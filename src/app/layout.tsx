@@ -12,10 +12,12 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang={profile.locale}>
-      <body className="flex min-h-dvh flex-col bg-neutral-50 text-neutral-950 antialiased">
-        {children}
-      </body>
+    <html
+      lang={profile.locale}
+      className="motion-safe:scroll-smooth"
+      data-scroll-behavior="smooth"
+    >
+      <body className="flex min-h-dvh flex-col antialiased">{children}</body>
     </html>
   );
 }

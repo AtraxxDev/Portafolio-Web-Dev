@@ -1,1 +1,142 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-paper: #0f0f19;
+  --color-paper-alt: #13111e;
+  --color-surface: #191825;
+  --color-rule: #413e53;
+  --color-ink: #f4f3f9;
+  --color-muted: #bfbccd;
+  --color-action: #8941e8;
+  --color-action-hover: #7833cf;
+  --color-action-foreground: #ffffff;
+  --color-accent: #b37bff;
+  --color-accent-soft: #2b1e41;
+  --color-control-border: #6e6a84;
+  --color-error: #f4a9b7;
+}
+@theme inline {
+  --font-sans: var(--archivo), Arial, sans-serif;
+  --font-display: var(--formula), 'Arial Narrow', sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* La respuesta 404 de Next.js incluye sus propios colores para body. */
+html body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body .next-error-h1 {
+  border-right-color: var(--color-rule);
+}
+
+[data-featured-text='hidden'],
+[data-featured-text='leaving'] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-featured-text='active'] {
+    animation: featured-enter 500ms ease-out both;
+  }
+
+  [data-featured-text='leaving'] {
+    animation: featured-exit 350ms ease-in both;
+  }
+
+  [data-featured-progress] {
+    animation: featured-progress 10s linear both;
+  }
+  [data-typed-role] {
+    animation:
+      type-role 3.8s steps(var(--role-steps), end) both,
+      blink-role-cursor 900ms step-end infinite;
+  }
+
+  [data-reveal-pending]:not(:focus-within) {
+    opacity: 0;
+    translate: 0 26px;
+  }
+
+  [data-reveal-visible]:not(:focus-within) {
+    animation: reveal-up 760ms cubic-bezier(0.2, 0.65, 0.24, 1)
+      var(--reveal-delay, 0ms) both;
+  }
+}
+
+@keyframes type-role {
+  from,
+  to {
+    inline-size: 0;
+  }
+  27%,
+  82% {
+    inline-size: var(--role-width);
+  }
+}
+
+@keyframes blink-role-cursor {
+  from,
+  to {
+    border-right-color: var(--color-accent);
+  }
+  50% {
+    border-right-color: transparent;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes featured-enter {
+  from {
+    opacity: 0;
+    translate: 18px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes featured-exit {
+  from {
+    opacity: 1;
+    translate: 0;
+  }
+  to {
+    opacity: 0;
+    translate: -18px 0;
+  }
+}
+
+@keyframes featured-progress {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+body:has(dialog[data-screenshot-viewer][open]) {
+  overflow: hidden;
+}
+
+@media (width < 64rem) {
+  body:has(#site-menu-toggle[aria-expanded='true']) {
+    overflow: hidden;
+  }
+}

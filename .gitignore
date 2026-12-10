@@ -5,6 +5,7 @@ node_modules/
 *.tsbuildinfo
 .env*
 !.env.example
+/specs/
 
 # Salidas locales de la versión anterior
 .astro/
