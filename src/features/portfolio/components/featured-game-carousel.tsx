@@ -16,10 +16,12 @@ type FeaturedSlide = {
   badges: ReactNode;
 };
 
+const slideDuration = 10_000;
+
 export function FeaturedGameCarousel({ slides }: { slides: FeaturedSlide[] }) {
   const section = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState({ index: 0, previous: -1 });
-  const [autoplay, setAutoplay] = useState(false);
+  const [autoplay, setAutoplay] = useState(true);
   const [keyboardFocus, setKeyboardFocus] = useState(false);
   const running = autoplay && !keyboardFocus;
 
@@ -28,7 +30,7 @@ export function FeaturedGameCarousel({ slides }: { slides: FeaturedSlide[] }) {
     if (!element) return;
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let onScreen = false;
+    let onScreen = true;
     function syncAutoplay() {
       setAutoplay(onScreen && !document.hidden && !motion.matches);
     }
@@ -37,6 +39,7 @@ export function FeaturedGameCarousel({ slides }: { slides: FeaturedSlide[] }) {
       onScreen = entry.isIntersecting;
       syncAutoplay();
     });
+    syncAutoplay();
     observer.observe(element);
     motion.addEventListener('change', syncAutoplay);
     document.addEventListener('visibilitychange', syncAutoplay);
@@ -46,6 +49,21 @@ export function FeaturedGameCarousel({ slides }: { slides: FeaturedSlide[] }) {
       document.removeEventListener('visibilitychange', syncAutoplay);
     };
   }, []);
+
+  useEffect(() => {
+    if (!running || slides.length < 2) return;
+
+    const index = current.index;
+    const timer = window.setTimeout(() => {
+      setCurrent((slide) =>
+        slide.index === index
+          ? { index: (index + 1) % slides.length, previous: index }
+          : slide,
+      );
+    }, slideDuration);
+
+    return () => window.clearTimeout(timer);
+  }, [current.index, running, slides.length]);
 
   function show(index: number) {
     setCurrent((slide) =>
@@ -149,17 +167,14 @@ export function FeaturedGameCarousel({ slides }: { slides: FeaturedSlide[] }) {
                   aria-hidden="true"
                   className="relative h-1 w-full overflow-hidden rounded-full bg-rule"
                 >
-                  {active && (
+                  {active && running && (
                     <span
                       data-featured-progress
                       className="absolute inset-0 origin-left rounded-full bg-accent"
-                      style={{
-                        animationPlayState: running ? 'running' : 'paused',
-                      }}
-                      onAnimationEnd={() => show((index + 1) % slides.length)}
+                      style={{ animationDuration: `${slideDuration}ms` }}
                     />
                   )}
-                  {index < current.index && (
+                  {(index < current.index || (active && !running)) && (
                     <span className="absolute inset-0 bg-accent/45" />
                   )}
                 </span>

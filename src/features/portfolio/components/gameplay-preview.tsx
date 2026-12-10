@@ -22,11 +22,26 @@ export function GameplayPreview({
     const video = videoRef.current;
     if (!video) return;
 
-    if (playing) {
-      void video.play().catch(() => {});
-    } else {
+    if (!playing) {
       video.pause();
+      return;
     }
+
+    function playWhenReady() {
+      if (!video || !video.paused) return;
+
+      video.muted = true;
+      void video.play().catch(() => {});
+    }
+
+    video.addEventListener('canplay', playWhenReady);
+    window.addEventListener('pageshow', playWhenReady);
+    playWhenReady();
+
+    return () => {
+      video.removeEventListener('canplay', playWhenReady);
+      window.removeEventListener('pageshow', playWhenReady);
+    };
   }, [playing]);
 
   return (
@@ -38,15 +53,16 @@ export function GameplayPreview({
         ref={videoRef}
         src={withSiteBasePath(src)}
         poster={posterUrl}
+        autoPlay={playing}
         muted
         loop
         playsInline
-        preload="none"
+        preload={visible ? 'auto' : 'metadata'}
         disablePictureInPicture
         aria-hidden="true"
         hidden={failed}
         onError={() => setFailed(true)}
-        className="size-full object-cover object-[50%_42%]"
+        className="size-full object-cover object-[50%_42%] motion-reduce:invisible"
       />
     </div>
   );

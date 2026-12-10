@@ -49,7 +49,7 @@ body .next-error-h1 {
   }
 
   [data-featured-progress] {
-    animation: featured-progress 10s linear both;
+    animation: featured-progress linear both;
   }
   [data-typed-role] {
     animation:
